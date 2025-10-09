@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Application - Home</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RAG Model Application</h1>
+        </header>
+        
+        <main class="main-content">
+            <div class="options-grid">
+                <div class="option-card" onclick="openCreateRepositoryModal()">
+                    <h2>Create Repository</h2>
+                    <p>Create a new repository to store your documents</p>
+                </div>
+                
+                <div class="option-card" onclick="navigateToUpload()">
+                    <h2>Add Data to Repository</h2>
+                    <p>Upload PDF documents to existing repositories</p>
+                </div>
+                
+                <div class="option-card" onclick="navigateToChat()">
+                    <h2>Start Chatting</h2>
+                    <p>Chat with your documents using AI</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Create Repository Modal -->
+        <div id="createRepoModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeCreateRepositoryModal()">&times;</span>
+                <h2>Create New Repository</h2>
+                <form id="createRepoForm">
+                    <input type="text" id="repoName" placeholder="Enter repository name" required>
+                    <button type="submit">Create Repository</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Data to Repository</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Add Data to Repository</h1>
+            <button class="back-btn" onclick="navigateToHome()">← Back to Home</button>
+        </header>
+        
+        <main class="main-content">
+            <div class="repositories-grid" id="repositoriesGrid">
+                <!-- Repositories will be dynamically loaded here -->
+            </div>
+        </main>
+
+        <!-- Upload Modal -->
+        <div id="uploadModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeUploadModal()">&times;</span>
+                <h2 id="uploadModalTitle">Upload PDF to Repository</h2>
+                <form id="uploadForm">
+                    <input type="file" id="pdfFile" accept=".pdf" required>
+                    <button type="submit">Upload PDF</button>
+                </form>
+                <div id="uploadStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/upload.js"></script>
+</body>
+</html>

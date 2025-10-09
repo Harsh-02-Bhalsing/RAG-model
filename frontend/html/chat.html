@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with Documents</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="chat-header">
+            <h1>Chat with Documents</h1>
+            <button class="back-btn" onclick="navigateToHome()">← Back to Home</button>
+        </header>
+        
+        <div class="chat-container">
+            <div class="sidebar">
+                <h3>Select Repository</h3>
+                <select id="repositorySelect" onchange="onRepositorySelect()">
+                    <option value="">Select a repository</option>
+                </select>
+            </div>
+            
+            <div class="chat-area">
+                <div class="chat-header-info">
+                    <div class="selected-repo" id="selectedRepoDisplay">
+                        No repository selected
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <p>Welcome! Please select a repository to start chatting with your documents.</p>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Type your question..." disabled>
+                    <button id="sendButton" onclick="sendMessage()" disabled>Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/chat.js"></script>
+</body>
+</html>
