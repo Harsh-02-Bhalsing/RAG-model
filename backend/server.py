@@ -5,7 +5,7 @@ import os
 import shutil
 import uuid
 from typing import Dict, List, Optional
-
+from pydantic import BaseModel
 # LangChain imports
 from langchain_community.document_loaders import PyMuPDFLoader
 from langchain_community.vectorstores import FAISS
@@ -14,6 +14,7 @@ from langchain_tavily import TavilySearch
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from langchain_huggingface import HuggingFaceEmbeddings
 
 app = FastAPI(title="RAG Application Backend")
 
@@ -38,10 +39,13 @@ os.makedirs(VECTOR_STORE_DIR, exist_ok=True)
 # Note: You need to set these environment variables in your system
 # os.environ["GOOGLE_API_KEY"] = "your-google-api-key"
 # os.environ["TAVILY_API_KEY"] = "your-tavily-api-key"
-
+class ChatRequest(BaseModel):
+    question: str
+    repository_id: str
 # Using Google Gemini models
-llm = ChatGoogleGenerativeAI(model="gemini-pro", temperature=0)
-embedding_model = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+llm = ChatGoogleGenerativeAI(model="models/gemini-2.5-flash", temperature=0)
+
+embedding_model = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 tool = TavilySearch(max_results=3)
 text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
 
@@ -158,9 +162,11 @@ async def upload_pdf(file: UploadFile = File(...), repository_id: str = Form(...
         raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
 
 @app.post("/chat")
-async def chat_endpoint(question: str, repository_id: str):
+async def chat_endpoint(request: ChatRequest):
     """Endpoint to handle chat questions"""
     try:
+        question = request.question
+        repository_id = request.repository_id
         # Load vector store for the repository
         vector_store = vector_stores.get(repository_id)
         if not vector_store:
